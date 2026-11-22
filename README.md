@@ -4,6 +4,28 @@
 speaker roles, structured fields, contradictions, protocol, grounded answers with sources,
 and an explicit automate-or-review decision.**
 
+<p align="center">
+  <a href="docs/DEMO.md"><img alt="Walk through a synthetic call" src="https://img.shields.io/badge/Walk%20through%20a%20synthetic%20call-1D4ED8?style=for-the-badge" height="32"></a>
+  <a href="results/REPORT.md"><img alt="Read the evaluation" src="https://img.shields.io/badge/Read%20the%20evaluation-0F766E?style=for-the-badge" height="32"></a>
+  <a href="docs/ARCHITECTURE.md"><img alt="Inspect the architecture" src="https://img.shields.io/badge/Inspect%20the%20architecture-6D28D9?style=for-the-badge" height="32"></a>
+</p>
+
+<details>
+<summary>From synthetic audio to a review decision</summary>
+
+```mermaid
+flowchart TD
+    Audio["Synthetic call audio"] --> Transcript["Timestamped ASR and speaker roles"]
+    Transcript --> Card["Case fields and contradiction checks"]
+    Card --> Policy{"Decision policy"}
+    Policy -->|Needs review| Operator["Operator review"]
+    Policy -->|Eligible| Gate["Automation candidate"]
+```
+
+In the [demo](docs/DEMO.md), open the case card, inspect the contradictory field, and follow the decision reasons. The [evaluation](results/REPORT.md) reports coverage alongside the error rate on cases selected for automation.
+
+</details>
+
 | | |
 |---|---|
 | **Problem** | Operators spend after-call work typing summaries and case fields; number errors cause rework and repeat contacts; automation without a confidence signal is unsafe. |
