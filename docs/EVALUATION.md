@@ -19,6 +19,26 @@ with a copy of `data/corpus/` to preserve the original results. The report
 reads the LocalDesk version recorded at evaluation time. Older manifests
 may lack that field.
 
+## Replaying the speech check
+
+The project pins `sherpa-onnx==1.13.8`, the version recorded in the
+original speech manifests. Piper needs a text frontend for the two Russian
+voices. With 2.0.1 on macOS arm64 both voices returned zero samples and a
+sample rate of zero. Reinstall the declared dependencies when switching
+from an older checkout.
+
+The five-call [quick check](../README.md#run) writes 16 kHz mono WAV files,
+reference segments and RTTM annotations under `data/audio/test/telephony/`
+in a fresh directory. Inspect `results/asr_test_telephony.json` there for
+the number of calls, backend, package versions, WER and diarization metrics.
+Omit `--backends gigaam-v2` to include Parakeet and Whisper when all models
+are available. The five-call check covers execution only. The published
+comparison uses 60 calls. The corpus seed controls the dialogue text. The
+renderer also seeds pauses and channel effects, but does not set a seed
+inside the Piper inference engine. Do not assume identical waveforms or
+hypotheses across runs. For an exact ASR comparison, retain the rendered
+WAV files, references and model hashes alongside the run manifest.
+
 ## Data
 * 600 train / 150 dev / 150 test synthetic calls (`cci corpus --seed 20261023`), 9 intents, gold fields,
   contradictions, missing required fields, explicit preferences, queue and next actions.

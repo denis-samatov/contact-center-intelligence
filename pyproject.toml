@@ -14,7 +14,7 @@ dependencies = [
   "numpy>=1.26",
   "scipy>=1.13",
   "soundfile>=0.12",
-  "sherpa-onnx>=1.12",
+  "sherpa-onnx==1.13.8",  # Piper text frontend used for the published speech evaluation
   "pydantic>=2.7",
   "pydantic-settings>=2.4",
   "httpx>=0.27",
