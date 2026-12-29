@@ -1,9 +1,27 @@
 import collections
 import datetime as dt
+from pathlib import Path
 
+from cci.cli import main
 from cci.domain.schema import REQUIRED, Intent
 from cci.nlp.rules import extract
-from cci.synth.generator import SPLIT_FAMILIES, generate_corpus
+from cci.synth.generator import SPLIT_FAMILIES, generate_corpus, load_corpus
+
+
+def test_default_corpus_matches_published_calls(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    path = Path("data/corpus/calls.jsonl")
+    expected = (Path(__file__).resolve().parents[1] / path).read_text(encoding="utf-8")
+    assert main(["corpus"]) == 0
+    assert (tmp_path / path).read_text(encoding="utf-8") == expected
+    assert [c.to_json() for c in generate_corpus(600, 150, 150)] == load_corpus(path)
+
+
+def test_explicit_seed_still_selects_the_legacy_corpus(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    assert main(["corpus", "--train", "2", "--dev", "0", "--test", "0", "--seed", "20261022"]) == 0
+    expected = generate_corpus(2, 0, 0, seed=20261022)
+    assert load_corpus(Path("data/corpus/calls.jsonl")) == [c.to_json() for c in expected]
 
 
 def test_corpus_is_deterministic_and_family_disjoint():

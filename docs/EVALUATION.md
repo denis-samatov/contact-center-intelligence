@@ -2,8 +2,18 @@
 
 Fixed before the reported runs (corpus seed 20261023).
 
+Both `cci corpus` and `generate_corpus(600, 150, 150)` default to seed 20261023.
+To reproduce the previous generator default, use `cci corpus --seed 20261022`
+in a fresh directory. It creates different turns under the same call IDs.
+Keep audio, ASR and paraphrases together with their source calls. Regenerate
+these files for a different seed or split size before comparing results.
+
+For the published evaluation, `shasum -a 256 data/corpus/calls.jsonl` on the
+UTF-8 file with LF line endings should give
+`4be4d74d30e555edb1fb648a6bb18c109c16771d2e7d954cf9eb53da96a6ad8e`.
+
 ## Data
-* 600 train / 150 dev / 150 test synthetic calls (`cci corpus`), 9 intents, gold fields,
+* 600 train / 150 dev / 150 test synthetic calls (`cci corpus --seed 20261023`), 9 intents, gold fields,
   contradictions, missing required fields, explicit preferences, queue and next actions.
 * Client openings come from template families: train {A, B}, dev {C}, test {D}. Family D
   phrasings are deliberately indirect ("my car is in the service after what happened").
