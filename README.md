@@ -39,8 +39,14 @@ In the [demo](docs/DEMO.md), open the case card, inspect the contradictory field
 python -m venv .venv && . .venv/bin/activate && pip install -e '.[dev]'
 pytest -q                                   # unit, API, queue, retries (no models needed)
 scripts/fetch_models.sh models              # ~1 GB ONNX speech models
-cci corpus --seed 20261023 && cci render --split test --condition telephony --limit 5
-cci eval-asr --split test --condition telephony --limit 5 --diarization
+# Keep the five-call smoke test separate from the published evaluation.
+speech_dir=$(mktemp -d) && (
+  export CCI_MODELS_DIR="$PWD/models"
+  cd "$speech_dir" || exit 1
+  cci corpus --seed 20261023 &&
+    cci render --split test --condition telephony --limit 5 &&
+    cci eval-asr --split test --condition telephony --limit 5 --backends gigaam-v2 --diarization
+) && echo "Synthetic WAV files and evaluation results are in $speech_dir"
 cci train-intent                            # MLflow run + registry alias "champion"
 CCI_API_KEY=demo CCI_INTENT_MODEL_URI=models/intent/intent.joblib cci serve & cci worker
 ```

@@ -61,6 +61,11 @@ class PiperVoices:
     def synth(self, voice: str, text: str, speed: float = 1.0) -> np.ndarray:
         audio = self._tts[voice].generate(text, sid=0, speed=speed)
         x = np.asarray(audio.samples, dtype=np.float32)
+        if audio.sample_rate <= 0 or x.size == 0:
+            raise RuntimeError(
+                f"Piper voice {voice} returned no usable audio. Check the voice files "
+                "and the sherpa-onnx version in pyproject.toml."
+            )
         if audio.sample_rate != TARGET_SR:
             g = np.gcd(audio.sample_rate, TARGET_SR)
             x = resample_poly(x, TARGET_SR // g, audio.sample_rate // g).astype(np.float32)
