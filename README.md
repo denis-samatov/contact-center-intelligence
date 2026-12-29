@@ -39,7 +39,7 @@ In the [demo](docs/DEMO.md), open the case card, inspect the contradictory field
 python -m venv .venv && . .venv/bin/activate && pip install -e '.[dev]'
 pytest -q                                   # unit, API, queue, retries (no models needed)
 scripts/fetch_models.sh models              # ~1 GB ONNX speech models
-cci corpus && cci render --split test --condition telephony --limit 5
+cci corpus --seed 20261023 && cci render --split test --condition telephony --limit 5
 cci eval-asr --split test --condition telephony --limit 5 --diarization
 cci train-intent                            # MLflow run + registry alias "champion"
 CCI_API_KEY=demo CCI_INTENT_MODEL_URI=models/intent/intent.joblib cci serve & cci worker

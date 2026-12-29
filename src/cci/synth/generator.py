@@ -37,6 +37,7 @@ from cci.domain.schema import (
 )
 from cci.synth import templates as T
 
+DEFAULT_CORPUS_SEED = 20261023
 SPLIT_FAMILIES = {"train": ("A", "B"), "dev": ("C",), "test": ("D",)}
 P_MISSING, P_CORRECTION, P_CONTRADICTION, P_PREFERENCE = 0.15, 0.12, 0.12, 0.45
 
@@ -324,7 +325,7 @@ def next_actions(intent: Intent, fields: dict[str, str], prefs: Preferences) -> 
     return acts
 
 
-def generate_corpus(n_train: int, n_dev: int, n_test: int, seed: int = 20261022) -> list[Call]:
+def generate_corpus(n_train: int, n_dev: int, n_test: int, seed: int = DEFAULT_CORPUS_SEED) -> list[Call]:
     calls = []
     for split, n in (("train", n_train), ("dev", n_dev), ("test", n_test)):
         rng = random.Random(f"{seed}-{split}")

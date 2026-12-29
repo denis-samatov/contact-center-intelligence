@@ -1,7 +1,7 @@
 # Demo script (about 4 minutes)
 
 Setup: `scripts/fetch_models.sh models`, llama-server for chat (8081) and embeddings (8082),
-`cci corpus && cci render --split test --condition telephony --limit 5 && cci train-intent`,
+`cci corpus --seed 20261023 && cci render --split test --condition telephony --limit 5 && cci train-intent`,
 then `CCI_API_KEY=demo CCI_INTENT_MODEL_URI=models/intent/intent.joblib cci serve` and `cci worker`.
 
 1. **Problem (20 s)**: after-call work in an insurance contact center; show a raw recording.

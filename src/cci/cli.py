@@ -24,6 +24,8 @@ import time
 import zlib
 from pathlib import Path
 
+from cci.synth.generator import DEFAULT_CORPUS_SEED
+
 DATA = Path("data")
 CORPUS = DATA / "corpus" / "calls.jsonl"
 AUDIO = DATA / "audio"
@@ -430,7 +432,7 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("--train", type=int, default=600)
     c.add_argument("--dev", type=int, default=150)
     c.add_argument("--test", type=int, default=150)
-    c.add_argument("--seed", type=int, default=20261022)
+    c.add_argument("--seed", type=int, default=DEFAULT_CORPUS_SEED, help="Corpus seed (default: %(default)s)")
     c.set_defaults(fn=cmd_corpus)
     for name, fn in (
         ("render", cmd_render),
