@@ -19,6 +19,15 @@ with a copy of `data/corpus/` to preserve the original results. The report
 reads the LocalDesk version recorded at evaluation time. Older manifests
 may lack that field.
 
+## Intent model registration
+
+`cci train-intent` registers a scikit-learn classifier in MLflow. Its input
+is a one-dimensional NumPy array of texts, with one intent label per text.
+The example stored in the registry is synthetic. In a fresh local registry,
+verify the signature and batch prediction with
+`pytest -q tests/test_intent_registry.py`. Older registry versions can lack a
+signature. Training a new version keeps the existing promotion rule.
+
 ## Replaying the speech check
 
 The project pins `sherpa-onnx==1.13.8`, the version recorded in the

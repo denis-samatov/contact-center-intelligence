@@ -29,6 +29,7 @@ def train_and_register(
     run_name: str = "tfidf-intent",
 ) -> dict:
     import mlflow
+    import numpy as np
     from mlflow import MlflowClient
 
     mlflow.set_tracking_uri(tracking_uri)
@@ -44,8 +45,12 @@ def train_and_register(
             {"model": "tfidf_word12_char25_lr", "C": 10, "n_train": len(X), "n_feedback": len(extra_train or [])}
         )
         mlflow.log_metrics({"dev_macro_f1": f1, "dev_accuracy": acc})
+        # A list example becomes a DataFrame in MLflow. TF-IDF expects a 1D batch of texts.
         info = mlflow.sklearn.log_model(
-            model.model, name="model", registered_model_name=MODEL_NAME, input_example=[X[0]]
+            model.model,
+            name="model",
+            registered_model_name=MODEL_NAME,
+            input_example=np.asarray(["хочу продлить полис"]),
         )
         client = MlflowClient(tracking_uri=tracking_uri)
         version = info.registered_model_version
