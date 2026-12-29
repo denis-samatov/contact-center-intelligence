@@ -12,6 +12,13 @@ For the published evaluation, `shasum -a 256 data/corpus/calls.jsonl` on the
 UTF-8 file with LF line endings should give
 `4be4d74d30e555edb1fb648a6bb18c109c16771d2e7d954cf9eb53da96a6ad8e`.
 
+The original intent comparison in the README used LocalDesk 0.3.1. New runs
+require 0.3.2 or later in the 0.3 series for quality gate validation.
+Run `cci eval-intent --no-llm` and `cci report` in a separate working directory
+with a copy of `data/corpus/` to preserve the original results. The report
+reads the LocalDesk version recorded at evaluation time. Older manifests
+may lack that field.
+
 ## Data
 * 600 train / 150 dev / 150 test synthetic calls (`cci corpus --seed 20261023`), 9 intents, gold fields,
   contradictions, missing required fields, explicit preferences, queue and next actions.
