@@ -10,7 +10,7 @@ from datetime import UTC, datetime
 from importlib import metadata
 from pathlib import Path
 
-PKGS = ("sherpa-onnx", "scikit-learn", "numpy", "pymorphy3", "mlflow", "fastapi", "sqlalchemy", "httpx")
+PKGS = ("sherpa-onnx", "scikit-learn", "numpy", "pymorphy3", "mlflow", "fastapi", "sqlalchemy", "httpx", "localdesk")
 
 
 def manifest() -> dict:
@@ -258,10 +258,11 @@ def build_report(results: Path) -> Path:
             ),
             "",
         ]
+        ld_version = io.get("manifest", {}).get("packages", {}).get("localdesk") or "version not recorded"
         sel = io["localdesk"]["selective_default_thresholds"]
         rows = [[k, v["route_rate"], v["accuracy_on_routed"], v["routed"], v["n"]] for k, v in sel.items()]
         md += [
-            "localdesk (PyPI 0.3.1) trained through its own pipeline (calibration split, gates, registry) on train "
+            f"localdesk ({ld_version}) trained through its own pipeline (calibration split, gates, registry) on train "
             "openings; its route/review decision at default thresholds (confidence 0.75, margin 0.2):",
             "",
             _t(["split/condition", "route rate", "accuracy on routed", "routed", "calls"], rows),

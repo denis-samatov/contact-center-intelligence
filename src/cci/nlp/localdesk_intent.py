@@ -1,4 +1,4 @@
-"""localdesk (github.com/denis-samatov/localdesk, PyPI 0.3.1) as an intent model.
+"""localdesk (github.com/denis-samatov/localdesk) as an intent model.
 
 localdesk trains a calibrated classifier through its own pipeline: task spec, explicit data
 splits with SHA-256 fingerprints, temperature calibration on a separate split, quality gates

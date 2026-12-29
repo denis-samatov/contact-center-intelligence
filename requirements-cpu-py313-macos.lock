@@ -1094,9 +1094,9 @@ kiwisolver==1.5.1 \
     --hash=sha256:fc271a6f0a2126958f4090e5507b9da5848927dae331f8f763bd4aa642b3d2cd \
     --hash=sha256:febcce10f2bcdbb80b4ea919238a6a4ac13dbc4c7cadbe8d5d75c3682f8b5404
     # via matplotlib
-localdesk==0.3.1 \
-    --hash=sha256:5f77cb83322013f2a26c10ba1a9051fac0042206e6ef5dd3079819e40d089df5 \
-    --hash=sha256:a8ab519a9341bd75b822bc3fad7db958d5aff999a083537b746c037c951e2553
+localdesk==0.3.2 \
+    --hash=sha256:59f5f0cf8911fb98beb64fa5571d5de20d0fbed7e5af70da32896d9b01c64d50 \
+    --hash=sha256:65898c92550cbab2df7a01ff59f08bed75a8010603652728fd8f908376c55268
     # via contact-center-intelligence (pyproject.toml)
 mako==1.4.3 \
     --hash=sha256:723296007c870bfd6b3f0c3230dba7198096e5269297ebf5e4eff9e7ffa39d4f \
